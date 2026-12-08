@@ -1,0 +1,507 @@
+{
+  "registerUser": {
+    "request": {
+      "accountType": "user",
+      "email": "anna@mail.by",
+      "password": "pass12345",
+      "lastName": "Иванова",
+      "firstName": "Анна",
+      "phone": "+375291112233",
+      "consent": true
+    },
+    "response": {
+      "id": 2,
+      "email": "anna@mail.by",
+      "role": "user",
+      "status": "active",
+      "organizationId": null
+    }
+  },
+  "login": {
+    "request": {
+      "email": "anna@mail.by",
+      "password": "pass12345"
+    },
+    "response": {
+      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5…",
+      "tokenType": "Bearer",
+      "expiresIn": 3600,
+      "role": "user"
+    }
+  },
+  "registerOrg": {
+    "request": {
+      "accountType": "b2b",
+      "email": "lapa@shelter.by",
+      "password": "b2b12345",
+      "lastName": "Петров",
+      "firstName": "Пётр",
+      "phone": "+375291234567",
+      "consent": true,
+      "orgName": "Приют «Лапа помощи»",
+      "unp": "123456789",
+      "orgKind": "shelter",
+      "address": "Могилёв, ул. Ленинская, 14",
+      "lat": 53.9007,
+      "lon": 30.3314,
+      "orgPhone": "+375291112233"
+    },
+    "response": {
+      "id": 3,
+      "email": "lapa@shelter.by",
+      "role": "b2b_staff",
+      "status": "pending",
+      "organizationId": 1
+    }
+  },
+  "pendingOrgs": {
+    "response": {
+      "total": 1,
+      "items": [
+        {
+          "id": 1,
+          "name": "Приют «Лапа помощи»",
+          "unp": "123456789",
+          "kind": "shelter",
+          "address": "Могилёв, ул. Ленинская, 14",
+          "contactPhone": "+375291112233"
+        }
+      ]
+    }
+  },
+  "verifyOrg": {
+    "request": {
+      "decision": "verified"
+    },
+    "response": {
+      "organizationId": 1,
+      "verification": "verified"
+    }
+  },
+  "reference": {
+    "response": {
+      "species": [
+        {
+          "id": 1,
+          "name": "Собака"
+        },
+        {
+          "id": 2,
+          "name": "Кошка"
+        }
+      ],
+      "breeds": [
+        {
+          "id": 1,
+          "speciesId": 1,
+          "name": "Метис / беспородная"
+        },
+        {
+          "id": 2,
+          "speciesId": 1,
+          "name": "Немецкая овчарка"
+        },
+        {
+          "id": 3,
+          "speciesId": 1,
+          "name": "Спаниель"
+        }
+      ],
+      "colors": [
+        {
+          "id": 1,
+          "name": "Чёрный"
+        },
+        {
+          "id": 2,
+          "name": "Белый"
+        },
+        {
+          "id": 3,
+          "name": "Серый"
+        }
+      ],
+      "...": "сокращено"
+    }
+  },
+  "createLost": {
+    "request": {
+      "breedId": 2,
+      "colorId": 7,
+      "eventAt": "2026-11-30T08:00:00Z",
+      "lat": 53.9007,
+      "lon": 30.3314,
+      "sex": "male",
+      "petName": "Рекс",
+      "specialMarks": "красный ошейник, шрам на ухе",
+      "chipNumber": "643094100123456",
+      "addressText": "Могилёв, ул. Первомайская",
+      "radiusKm": 20,
+      "photos": "[файл JPEG/PNG, до 5 шт.]"
+    },
+    "response": {
+      "id": 1,
+      "kind": "lost",
+      "status": "pending_moderation",
+      "species": "Собака",
+      "breed": "Немецкая овчарка",
+      "color": "Чёрно-рыжий",
+      "sex": "male",
+      "petName": "Рекс",
+      "specialMarks": "красный ошейник, шрам на ухе",
+      "hasChip": true,
+      "chipNumber": "643094100123456",
+      "eventAt": "2026-11-30T08:00:00.000Z",
+      "location": {
+        "lat": 53.9007,
+        "lon": 30.3314
+      },
+      "addressText": "Могилёв, ул. Первомайская",
+      "radiusKm": 5,
+      "isTurbo": false,
+      "photos": [
+        {
+          "url": "http://localhost:3000/uploads/4ae1afe6-c59d-4c39-9081-222500f9664e",
+          "isMain": true
+        }
+      ],
+      "createdAt": "2026-11-30T12:00:00.000Z"
+    }
+  },
+  "listMine": {
+    "response": {
+      "total": 1,
+      "items": [
+        {
+          "id": 1,
+          "kind": "lost",
+          "status": "pending_moderation",
+          "species": "Собака",
+          "breed": "Немецкая овчарка",
+          "color": "Чёрно-рыжий",
+          "sex": "male",
+          "petName": "Рекс",
+          "specialMarks": "красный ошейник, шрам на ухе",
+          "hasChip": true,
+          "chipNumber": "643094100123456",
+          "eventAt": "2026-11-30T08:00:00.000Z",
+          "location": {
+            "lat": 53.9007,
+            "lon": 30.3314
+          },
+          "addressText": "Могилёв, ул. Первомайская",
+          "radiusKm": 5,
+          "isTurbo": false,
+          "photos": [
+            {
+              "url": "http://localhost:3000/uploads/4ae1afe6-c59d-4c39-9081-222500f9664e",
+              "isMain": true
+            }
+          ],
+          "createdAt": "2026-11-30T12:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "queue": {
+    "response": {
+      "total": 1,
+      "items": [
+        {
+          "id": 1,
+          "kind": "lost",
+          "status": "pending_moderation",
+          "species": "Собака",
+          "breed": "Немецкая овчарка",
+          "color": "Чёрно-рыжий",
+          "sex": "male",
+          "petName": "Рекс",
+          "specialMarks": "красный ошейник, шрам на ухе",
+          "hasChip": true,
+          "chipNumber": "643094100123456",
+          "eventAt": "2026-11-30T08:00:00.000Z",
+          "location": {
+            "lat": 53.9007,
+            "lon": 30.3314
+          },
+          "addressText": "Могилёв, ул. Первомайская",
+          "radiusKm": 5,
+          "isTurbo": false,
+          "photos": [
+            {
+              "url": "http://localhost:3000/uploads/4ae1afe6-c59d-4c39-9081-222500f9664e",
+              "isMain": true
+            }
+          ],
+          "createdAt": "2026-11-30T12:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "approve": {
+    "request": {
+      "verdict": "approved"
+    },
+    "response": {
+      "listingId": 1,
+      "verdict": "approved",
+      "status": "active"
+    }
+  },
+  "createFound": {
+    "request": {
+      "breedId": 2,
+      "colorId": 7,
+      "eventAt": "2026-11-30T11:00:00Z",
+      "lat": 53.91,
+      "lon": 30.35,
+      "specialMarks": "красный ошейник, шрам",
+      "addressText": "Могилёв, пр-т Мира, 3",
+      "photos": "[файл JPEG/PNG, до 5 шт.]"
+    },
+    "response": {
+      "id": 2,
+      "kind": "found",
+      "status": "pending_moderation",
+      "species": "Собака",
+      "breed": "Немецкая овчарка",
+      "color": "Чёрно-рыжий",
+      "sex": "unknown",
+      "petName": null,
+      "specialMarks": "красный ошейник, шрам",
+      "hasChip": false,
+      "chipNumber": null,
+      "eventAt": "2026-11-30T11:00:00.000Z",
+      "location": {
+        "lat": 53.91,
+        "lon": 30.35
+      },
+      "addressText": "Могилёв, пр-т Мира, 3",
+      "radiusKm": 5,
+      "isTurbo": false,
+      "photos": [
+        {
+          "url": "http://localhost:3000/uploads/ab594cf5-5bb9-4fa8-8ff0-7207a92b79f8",
+          "isMain": true
+        }
+      ],
+      "createdAt": "2026-11-30T12:00:00.000Z"
+    }
+  },
+  "reject": {
+    "request": {
+      "verdict": "rejected",
+      "reason": "Нечёткое фото, повторите загрузку"
+    },
+    "response": {
+      "listingId": 3,
+      "verdict": "rejected",
+      "status": "rejected"
+    }
+  },
+  "search": {
+    "response": {
+      "total": 1,
+      "items": [
+        {
+          "id": 2,
+          "kind": "found",
+          "status": "active",
+          "species": "Собака",
+          "breed": "Немецкая овчарка",
+          "color": "Чёрно-рыжий",
+          "sex": "unknown",
+          "petName": null,
+          "specialMarks": "красный ошейник, шрам",
+          "hasChip": false,
+          "eventAt": "2026-11-30T11:00:00.000Z",
+          "location": {
+            "lat": 53.91,
+            "lon": 30.35
+          },
+          "addressText": "Могилёв, пр-т Мира, 3",
+          "radiusKm": 5,
+          "isTurbo": false,
+          "photos": [
+            {
+              "url": "http://localhost:3000/uploads/ab594cf5-5bb9-4fa8-8ff0-7207a92b79f8",
+              "isMain": true
+            }
+          ],
+          "createdAt": "2026-11-30T12:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "getOne": {
+    "response": {
+      "id": 1,
+      "kind": "lost",
+      "status": "active",
+      "species": "Собака",
+      "breed": "Немецкая овчарка",
+      "color": "Чёрно-рыжий",
+      "sex": "male",
+      "petName": "Рекс",
+      "specialMarks": "красный ошейник, шрам на ухе",
+      "hasChip": true,
+      "eventAt": "2026-11-30T08:00:00.000Z",
+      "location": {
+        "lat": 53.9007,
+        "lon": 30.3314
+      },
+      "addressText": "Могилёв, ул. Первомайская",
+      "radiusKm": 5,
+      "isTurbo": false,
+      "photos": [
+        {
+          "url": "http://localhost:3000/uploads/4ae1afe6-c59d-4c39-9081-222500f9664e",
+          "isMain": true
+        }
+      ],
+      "createdAt": "2026-11-30T12:00:00.000Z"
+    }
+  },
+  "matches": {
+    "response": {
+      "total": 1,
+      "items": [
+        {
+          "matchId": 1,
+          "kMatch": 0.761,
+          "distanceKm": 1.598,
+          "status": "notified",
+          "listing": {
+            "id": 2,
+            "kind": "found",
+            "status": "active",
+            "species": "Собака",
+            "breed": "Немецкая овчарка",
+            "color": "Чёрно-рыжий",
+            "sex": "unknown",
+            "petName": null,
+            "specialMarks": "красный ошейник, шрам",
+            "hasChip": false,
+            "eventAt": "2026-11-30T11:00:00.000Z",
+            "location": {
+              "lat": 53.91,
+              "lon": 30.35
+            },
+            "addressText": "Могилёв, пр-т Мира, 3",
+            "radiusKm": 5,
+            "isTurbo": false,
+            "photos": [
+              {
+                "url": "http://localhost:3000/uploads/ab594cf5-5bb9-4fa8-8ff0-7207a92b79f8",
+                "isMain": true
+              }
+            ],
+            "createdAt": "2026-11-30T12:00:00.000Z"
+          }
+        }
+      ]
+    }
+  },
+  "lookup": {
+    "response": {
+      "total": 1,
+      "items": [
+        {
+          "id": 1,
+          "kind": "lost",
+          "status": "active",
+          "species": "Собака",
+          "breed": "Немецкая овчарка",
+          "color": "Чёрно-рыжий",
+          "sex": "male",
+          "petName": "Рекс",
+          "specialMarks": "красный ошейник, шрам на ухе",
+          "hasChip": true,
+          "eventAt": "2026-11-30T08:00:00.000Z",
+          "location": {
+            "lat": 53.9007,
+            "lon": 30.3314
+          },
+          "addressText": "Могилёв, ул. Первомайская",
+          "radiusKm": 5,
+          "isTurbo": false,
+          "photos": [
+            {
+              "url": "http://localhost:3000/uploads/4ae1afe6-c59d-4c39-9081-222500f9664e",
+              "isMain": true
+            }
+          ],
+          "createdAt": "2026-11-30T12:00:00.000Z",
+          "distanceKm": 0
+        }
+      ]
+    }
+  },
+  "turbo": {
+    "response": {
+      "paymentId": 1,
+      "transactionId": "pr-40a79391-d6a9-4567-9806-3b914c2c6edb",
+      "amount": 10,
+      "currency": "BYN",
+      "paymentUrl": "https://checkout.example-gateway.test/pay?order=pr-40a79391-d6a9-4567-9806-3b914c2c6edb&amount=10.00&currency=BYN"
+    }
+  },
+  "callback": {
+    "request": {
+      "headers": {
+        "X-Signature": "703e1af330e8dc9a…"
+      },
+      "body": {
+        "transactionId": "pr-40a79391-d6a9-4567-9806-3b914c2c6edb",
+        "status": "successful",
+        "amount": 10
+      }
+    },
+    "response": {
+      "transactionId": "pr-40a79391-d6a9-4567-9806-3b914c2c6edb",
+      "status": "paid"
+    }
+  },
+  "confirm": {
+    "response": {
+      "listingId": 1,
+      "status": "pet_found",
+      "organization": {
+        "id": 1,
+        "name": "Приют «Лапа помощи»",
+        "address": "Могилёв, ул. Ленинская, 14",
+        "contactPhone": "+375291112233"
+      }
+    }
+  },
+  "close": {
+    "response": {
+      "id": 4,
+      "kind": "lost",
+      "status": "closed",
+      "species": "Собака",
+      "breed": "Немецкая овчарка",
+      "color": "Чёрно-рыжий",
+      "sex": "unknown",
+      "petName": null,
+      "specialMarks": "красный ошейник шрам на ухе",
+      "hasChip": false,
+      "chipNumber": null,
+      "eventAt": "2026-11-30T08:00:00.000Z",
+      "location": {
+        "lat": 53.9007,
+        "lon": 30.3314
+      },
+      "addressText": null,
+      "radiusKm": 5,
+      "isTurbo": false,
+      "photos": [
+        {
+          "url": "http://localhost:3000/uploads/2b8be266-2f29-4e58-924e-c89cdb1891e6",
+          "isMain": true
+        }
+      ],
+      "createdAt": "2026-11-30T12:00:00.000Z"
+    }
+  }
+}

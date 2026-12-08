@@ -1,0 +1,21 @@
+/** Токены внедрения зависимостей (DI). Сервисы зависят от абстракций, а не от реализаций (принцип DIP). */
+export const USER_REPOSITORY = Symbol('USER_REPOSITORY');
+export const ORGANIZATION_REPOSITORY = Symbol('ORGANIZATION_REPOSITORY');
+export const LISTING_READER = Symbol('LISTING_READER');
+export const LISTING_WRITER = Symbol('LISTING_WRITER');
+export const PHOTO_REPOSITORY = Symbol('PHOTO_REPOSITORY');
+export const DECISION_REPOSITORY = Symbol('DECISION_REPOSITORY');
+export const MATCH_REPOSITORY = Symbol('MATCH_REPOSITORY');
+export const PAYMENT_REPOSITORY = Symbol('PAYMENT_REPOSITORY');
+export const TARIFF_REPOSITORY = Symbol('TARIFF_REPOSITORY');
+export const REFERENCE_REPOSITORY = Symbol('REFERENCE_REPOSITORY');
+export const PASSWORD_HASHER = Symbol('PASSWORD_HASHER');
+export const TOKEN_SERVICE = Symbol('TOKEN_SERVICE');
+export const PAYMENT_GATEWAY = Symbol('PAYMENT_GATEWAY');
+export const PHOTO_STORAGE = Symbol('PHOTO_STORAGE');
+export const EVENT_BUS = Symbol('EVENT_BUS');
+export const NOTIFICATION_CHANNELS = Symbol('NOTIFICATION_CHANNELS');
+export const CLOCK = Symbol('CLOCK');
+export const APP_CONFIG = Symbol('APP_CONFIG');
+export const SCORE_COMPONENTS = Symbol('SCORE_COMPONENTS');
+export const PG_POOL = Symbol('PG_POOL');
